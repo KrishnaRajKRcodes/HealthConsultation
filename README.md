@@ -1,10 +1,8 @@
 # HealthConnect — Online Health Consultation Platform
 
-A Java web application that brings patients, doctors, and administrators together in one place for appointment booking, consultation advice, health records, messaging, scheduling, and platform administration.
+A role-based Java web application bringing patients, doctors, and administrators together in one place for appointment scheduling, consultation notes and prescriptions, health records, messaging, weekly availability management, password recovery, and platform administration.
 
-**Technology:** Java · Servlets · JSP/JSTL · JDBC · MySQL · Maven · Apache Tomcat 9
-
----
+**Stack:** Java 11/17 · Servlets (`javax.servlet`) · JSP/JSTL · JDBC · HikariCP · MySQL 8 · Maven · Apache Tomcat 9 · Chart.js
 
 ## Contents
 
@@ -23,145 +21,127 @@ A Java web application that brings patients, doctors, and administrators togethe
 13. [Current Limitations](#current-limitations)
 14. [Possible Improvements](#possible-improvements)
 
----
-
 ## Overview
 
-HealthConnect is a role-based web application for managing common workflows involved in online health consultations.
+HealthConnect organizes online consultation workflows across three dedicated workspaces:
 
-It provides separate workspaces for:
+- **Patients:** Register accounts, sign in, recover passwords, book consultation slots, review doctor advice and prescriptions, manage personal health records and profile details, and message doctors.
+- **Doctors:** Manage weekly availability schedules, review consultations, record advice and prescriptions, inspect health records for patients with appointments, and reply to patient messages.
+- **Administrators:** Manage user accounts, roles, and active status; provision doctor profiles with specializations; manage appointments and platform settings; and review dashboard analytics.
 
-- **Patients**, who can book consultations, view advice, manage health records and profile details, and message doctors.
-- **Doctors**, who can manage weekly availability, review consultations, provide advice and prescriptions, access relevant patient records, and respond to messages.
-- **Administrators**, who can manage users and roles, manage appointments, configure system settings, and view dashboard analytics.
-
-The application is built using Java Servlets and JSP, with JDBC for database access and MySQL for persistence. The interface uses HTML, CSS, JavaScript, Font Awesome icons, and Chart.js for the admin analytics charts.
+The backend runs on Java Servlets and JSP with JDBC and HikariCP connection pooling against MySQL 8. The frontend combines HTML, CSS (`style.css`, `admin-modern.css`, `doctor-modern.css`, `patient-modern.css`), JavaScript, Font Awesome icons, and Chart.js visualizations.
 
 ## Features
 
 ### Patient Portal
 
-- Patient self-registration and login.
-- Patient dashboard and role-specific navigation.
-- View available doctors and book consultations.
-- Appointment availability uses doctor schedules and free-slot calculation.
-- View consultation advice and prescription information provided by doctors.
-- Create, view, update, and delete personal health records.
-- Update profile information and password.
-- Send messages to doctors and view replies.
-- Access patient-specific sections for booking, advice, records, messages, and profile.
+- Patient self-registration, login, and password reset (`/forgot-password` and `/reset-password`).
+- Patient dashboard and role-specific styling (`patient-modern.css`).
+- Doctor discovery and slot booking based on weekly schedules and existing bookings.
+- Consultation advice and prescription viewing.
+- Full create, view, update, and delete operations for personal health records.
+- Profile updates and password changes.
+- Direct messaging with doctors and reply viewing.
+- Navigation across booking, advice, records, messages, and profile views.
 
 ### Doctor Portal
 
-- Doctor login and doctor-specific dashboard.
-- Manage weekly availability and schedules.
-- View and manage consultations associated with the doctor.
-- Record consultation advice and prescription details.
-- Access patient records for patients who have appointments with that doctor.
-- Send and receive messages through the communication section.
+- Doctor sign-in and role-specific dashboard (`doctor-modern.css`).
+- Weekly availability schedule management.
+- Consultation review and status handling.
+- Recording consultation advice and prescriptions.
+- Scoped access to health records for patients who have appointments with the doctor.
+- Messaging with patients.
 
 ### Administrator Portal
 
-- View dashboard statistics and analytics charts.
-- Manage user accounts, including role and activation status.
-- Create and manage doctor accounts. Doctor specialization is required.
-- Review, schedule/manage, and delete appointments through the admin workflow.
-- Configure platform/system settings.
-- View user and appointment summaries, including charts for user roles and appointment statuses.
+- Dashboard summary metrics and Chart.js charts (`admin-modern.css`).
+- User account management, role assignment, profile editing, and activation/deactivation.
+- Doctor account creation and management requiring a doctor specialization.
+- Appointment creation, status updates, and deletion.
+- System configuration (platform settings).
+- Role distribution and appointment status analytics.
 
 ### Messaging
 
-- Patient-to-doctor messaging.
-- Doctors can reply to patient messages.
-- Replies can be viewed by the patient in the messaging section.
+- Persistent patient-to-doctor messages in MySQL.
+- Doctor replies surfaced in the patient messaging view.
 
 ### Interface
 
-- Separate patient, doctor, and administrator dashboards.
+- Separate patient, doctor, and administrator workspaces.
 - Sidebar navigation with Font Awesome icons.
-- Styled forms, tables, status badges, dashboard cards, and buttons.
-- Hover transitions and interface animations.
-- Responsive CSS rules for smaller screens.
-- Admin analytics charts rendered with Chart.js.
+- Styled forms, tables, status badges, cards, and buttons.
+- Hover transitions, animations, and responsive CSS rules.
+- Chart.js analytics charts in the admin view.
 
 ### Appointment Payment Interface — Current Scope
 
-The current application includes a payment interface/action in the appointment workflow. At this stage, a real payment gateway has **not** been integrated. The interface should not be described as processing real online payments.
-
----
+The appointment workflow includes a payment interface/action. No external payment gateway is integrated in the current version, and the interface does not process live online payments.
 
 ## Problems Addressed
 
-| Problem | How HealthConnect addresses it |
-|---|---|
-| Patients need a central place to request consultations | Doctor selection and appointment booking |
-| Doctor availability can be difficult to coordinate | Weekly schedule and free-slot calculation |
-| Consultation advice can be hard to keep organized | Consultation advice and prescription details |
-| Personal health information can be scattered | Patient health-record management |
-| Patients and doctors need a way to follow up | Built-in patient-doctor messaging |
-| Administrators need to manage platform users | User management, roles, and activation controls |
-| Platform activity needs an overview | Admin statistics and analytics charts |
+| Problem | How HealthConnect Addresses It |
+| --- | --- |
+| Patients need a central place to request consultations | Doctor selection and slot-based appointment booking |
+| Doctor availability is hard to coordinate manually | Weekly schedule configuration and free-slot calculation |
+| Consultation notes and prescriptions get scattered | Consultation records linked to appointments |
+| Personal health data is spread across notes or files | Patient health-record CRUD management |
+| Follow-up questions need a direct channel | Built-in patient-doctor messaging |
+| Forgotten passwords block account access | Password recovery flow via `ForgotPasswordServlet` and `ResetPasswordServlet` |
+| Administrators need centralized account control | User creation, role/status management, and doctor specialization setup |
+| Platform activity needs clear visibility | Admin counters and Chart.js analytics charts |
 
 ## Technology and Requirements
 
 | Area | Technology |
-|---|---|
-| Language | Java |
-| Web request handling | Java Servlets |
+| --- | --- |
+| Language | Java (JDK 11 target; tested with JDK 17 runtime) |
+| Web layer | Java Servlets (`javax.servlet`) |
 | Views | JSP and JSTL |
-| Database access | JDBC |
+| Data access & pooling | JDBC and HikariCP |
 | Database | MySQL 8 |
-| Build and packaging | Apache Maven |
+| Build tool | Apache Maven |
 | Application server | Apache Tomcat 9 |
 | Frontend | HTML, CSS, JavaScript |
 | Icons | Font Awesome |
-| Admin charts | Chart.js |
+| Charts | Chart.js |
 | Version control | Git and GitHub |
 
-### Required software
+### Required Software
 
-- JDK 11 or later, compatible with the Maven configuration.
+- JDK 11 or later (JDK 17 is used in local runtime/testing; Maven compiles targeting Java 11).
 - Apache Maven.
 - MySQL 8.
 - Apache Tomcat 9.
-- A modern web browser.
+- Modern web browser.
 
-**Compatibility note:** The project uses the `javax.servlet` API and is configured for Tomcat 9. Tomcat 10 uses the `jakarta.servlet` namespace and is not a drop-in replacement.
-
----
+**Compatibility note:** HealthConnect targets `javax.servlet` on Apache Tomcat 9. Apache Tomcat 10 uses `jakarta.servlet` and is not a drop-in replacement.
 
 ## Installation and Running
 
-### 1. Get the source code
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/KrishnaRajKRcodes/HealthConsultation.git
 cd HealthConsultation
 ```
 
-You can also download the repository as a ZIP from GitHub.
+You can also download the repository archive directly from GitHub.
 
-### 2. Create the database
+### 2. Initialize the Database
 
-Start MySQL and run the schema from the project root:
+Start MySQL and execute `sql/schema.sql` from the repository root:
 
 ```bash
 mysql -u root -p < sql/schema.sql
 ```
 
-Alternatively, open `sql/schema.sql` in MySQL Workbench and execute it.
+You can also run `sql/schema.sql` in MySQL Workbench. Check the script first if your MySQL instance already holds data you want to keep.
 
-**Important:** Review the SQL script before running it against a database that contains data you need to keep.
+### 3. Configure `db.properties`
 
-### 3. Configure the database connection
-
-The database configuration file is local and is excluded from the repository because it contains credentials.
-
-Create this file on your computer:
-
-`src/main/resources/db.properties`
-
-Use your own local MySQL credentials:
+Create `src/main/resources/db.properties` locally (ignored by Git):
 
 ```properties
 driver=com.mysql.cj.jdbc.Driver
@@ -170,25 +150,27 @@ username=YOUR_MYSQL_USERNAME
 password=YOUR_MYSQL_PASSWORD
 ```
 
-Replace the placeholder values with your actual local configuration. Do not commit this file or publish its password.
+Replace `YOUR_MYSQL_USERNAME` and `YOUR_MYSQL_PASSWORD` with your local MySQL credentials. Never commit credentials to Git.
 
-### 4. Build the application
+### 4. Build the WAR Package
 
-From the project root, run:
+Package the application from the project root:
 
 ```bash
-mvn clean package
+mvn clean package -DskipTests
 ```
 
-The WAR package should be generated at:
+Output artifact:
 
 ```text
 target/health-platform.war
 ```
 
+*(See [Testing and Verification](#testing-and-verification) regarding `mvn test` on Java 17.)*
+
 ### 5. Deploy to Tomcat 9
 
-Copy `target/health-platform.war` into Tomcat's `webapps` directory. For example:
+Copy `target/health-platform.war` into Tomcat 9's `webapps` directory:
 
 ```text
 <TOMCAT_HOME>/
@@ -196,64 +178,38 @@ Copy `target/health-platform.war` into Tomcat's `webapps` directory. For example
     └── health-platform.war
 ```
 
-Start or restart Tomcat and wait for the application to deploy.
+Start or restart Tomcat 9 and wait for deployment to complete.
 
-### 6. Open the application
-
-Visit:
+### 6. Open the Application
 
 ```text
 http://localhost:8080/health-platform/
 ```
 
-### 7. Initial account setup
+### 7. Initial Account Setup
 
-On first startup, the application initializes default system settings and an administrator account. The current code's default demonstration account is:
+On startup, `AppInitListener` seeds default system settings and an initial administrator account:
 
 - **Email:** `admin@health.com`
 - **Password:** `Admin@123`
 
-These are development/demo credentials. Change the password immediately after the first login and do not use default credentials in a public deployment. Patients can register themselves; administrators create doctor accounts, and a doctor's specialization is required.
+Change this default password immediately after logging in, and do not keep default credentials in public deployments. Patients self-register; administrators create doctor accounts and must supply a specialization.
 
-If login does not work, check that MySQL is running, the local `db.properties` values are correct, the schema has been created, and Tomcat has deployed the WAR without errors.
-
----
+If login fails, verify that MySQL is running, `src/main/resources/db.properties` matches your database, `sql/schema.sql` has been applied, and Tomcat 9 deployed `health-platform.war` cleanly.
 
 ## Feature Walkthrough
 
-### 1. Patient registration and login
-
-A patient registers through the application and signs in to access the patient dashboard.
-
-### 2. Booking a consultation
-
-The patient selects a doctor and uses the appointment workflow to choose an available slot. Availability is calculated from the doctor's schedule and existing bookings.
-
-### 3. Doctor schedule management
-
-A doctor uses the schedule section to manage weekly availability. This schedule is used by the appointment workflow.
-
-### 4. Consultation advice and prescriptions
-
-Doctors can review consultations and record advice and prescription details. Patients can view the information made available to them.
-
-### 5. Health records
-
-Patients can create, view, update, and delete their health-record entries. Doctors' access to patient records is limited to patients who have appointments with them.
-
-### 6. Messaging
-
-Patients can send messages to doctors. Doctors can reply, and patients can view those replies in their messages section.
-
-### 7. Administration and analytics
-
-Administrators can manage users, roles, account activation, appointments, and platform settings. The dashboard displays user and appointment statistics, including charts for user roles and appointment statuses.
-
----
+1. **Registration, login, and password reset:** Patients register and sign in to the patient workspace, and users can request/complete resets through `/forgot-password` and `/reset-password`.
+2. **Slot booking:** A patient picks a doctor and books an open slot derived from the doctor's schedule and existing appointments.
+3. **Weekly doctor schedule:** Doctors set weekly availability, updating open slots available to patients.
+4. **Consultations and prescriptions:** Doctors log advice and prescriptions on consultations; patients view them in their portal.
+5. **Health records:** Patients create, read, update, and delete health records. Doctors can view records only for patients who have appointments with them.
+6. **Messaging:** Patients send messages to doctors, doctors reply, and patients read replies in messages.
+7. **Admin management and analytics:** Administrators manage users, roles, activation states, appointments, and settings while viewing role and appointment status charts.
 
 ## Architecture
 
-The project separates request handling, business logic, data access, and presentation.
+HealthConnect separates web entrypoints, business rules, persistence, and rendering:
 
 ```text
 Browser
@@ -262,51 +218,27 @@ Browser
 JSP / JSTL / HTML / CSS / JavaScript
    |
    v
-Servlets
-(AuthServlet, PatientServlet, DoctorServlet, AdminServlet)
+Servlets & Filters
+(AuthServlet, ForgotPasswordServlet, ResetPasswordServlet, PatientServlet, DoctorServlet, AdminServlet)
    |
    v
 Service Layer
-(UserService, AppointmentService, MessageService, ScheduleService)
+(UserService, PasswordResetService, AppointmentService, MessageService, ScheduleService)
    |
    v
-DAO Layer
-(UserDAO, AppointmentDAO, ConsultationDAO, ScheduleDAO, ...)
+DAO Layer & Connection Pool
+(UserDAO, AppointmentDAO, ConsultationDAO, HealthRecordDAO, MessageDAO, ScheduleDAO, SettingsDAO, HikariCP)
    |
    v
-JDBC
-   |
-   v
-MySQL
+JDBC -> MySQL
 ```
 
-### Model layer
-
-The model package contains application entities and role-related types, including `User`, `Patient`, `Doctor`, `Admin`, `Appointment`, `Consultation`, `HealthRecord`, `Message`, and `Schedule`.
-
-### DAO layer
-
-The Data Access Object (DAO) layer contains SQL/database operations and separates persistence code from servlet request handling. It includes DAOs for users, appointments, consultations, health records, messages, schedules, and settings.
-
-### Service layer
-
-Service classes hold application operations and business rules used by the servlets, including user, appointment, message, and schedule services.
-
-### Servlet layer
-
-Servlets receive HTTP requests, coordinate the relevant operations, and select the view or response. Main servlet classes include `AuthServlet`, `PatientServlet`, `DoctorServlet`, and `AdminServlet`.
-
-### JSP presentation layer
-
-JSP pages render the login, registration, patient, doctor, administrator, and error views. Views are kept under `WEB-INF/views/`.
-
-### Filters and initialization
-
-- `AuthFilter` applies authentication and role-based access checks.
-- `CsrfFilter` validates CSRF tokens on POST requests.
-- `AppInitListener` initializes application settings and the default administrator account.
-
----
+- **Model layer:** Domain entities and roles (`User`, `Patient`, `Doctor`, `Admin`, `Appointment`, `Consultation`, `HealthRecord`, `Message`, `Schedule`).
+- **DAO layer:** JDBC queries and persistence operations for users, appointments, consultations, health records, messages, schedules, and settings.
+- **Service layer:** Application workflows and validation rules (`UserService`, `PasswordResetService`, `AppointmentService`, `MessageService`, `ScheduleService`).
+- **Servlet layer:** HTTP request handling and view/redirect routing (`AuthServlet`, `ForgotPasswordServlet`, `ResetPasswordServlet`, `PatientServlet`, `DoctorServlet`, `AdminServlet`, `BaseServlet`).
+- **Presentation layer:** JSP/JSTL pages and fragments under `src/main/webapp/WEB-INF/views/` and root JSP pages (`index.jsp`, `forgot-password.jsp`, `reset-password.jsp`).
+- **Filters and listeners:** `AuthFilter` enforces authentication and role access, `CsrfFilter` validates CSRF tokens on POST requests, and `AppInitListener` initializes settings and the default admin account.
 
 ## Project Structure
 
@@ -318,140 +250,140 @@ HealthConsultation/
 ├── sql/
 │   └── schema.sql
 └── src/
-    └── main/
-        ├── java/
-        │   └── com/healthcare/
-        │       ├── dao/
-        │       │   ├── AppointmentDAO.java
-        │       │   ├── ConsultationDAO.java
-        │       │   ├── CrudDAO.java
-        │       │   ├── HealthRecordDAO.java
-        │       │   ├── MessageDAO.java
-        │       │   ├── ScheduleDAO.java
-        │       │   ├── SettingsDAO.java
-        │       │   └── UserDAO.java
-        │       ├── filter/
-        │       │   ├── AuthFilter.java
-        │       │   └── CsrfFilter.java
-        │       ├── listener/
-        │       │   └── AppInitListener.java
-        │       ├── model/
-        │       ├── service/
-        │       ├── servlet/
-        │       └── util/
-        ├── resources/
-        │   └── db.properties  (local only; ignored by Git)
-        └── webapp/
-            ├── index.jsp
-            ├── css/
-            │   └── style.css
-            └── WEB-INF/
-                ├── web.xml
-                └── views/
-                    ├── admin.jsp
-                    ├── doctor.jsp
-                    ├── patient.jsp
-                    ├── login.jsp
-                    ├── register.jsp
-                    ├── error.jsp
-                    └── fragments/
+    ├── main/
+    │   ├── java/
+    │   │   └── com/healthcare/
+    │   │       ├── dao/
+    │   │       ├── filter/
+    │   │       ├── listener/
+    │   │       ├── model/
+    │   │       ├── service/
+    │   │       ├── servlet/
+    │   │       └── util/
+    │   ├── resources/
+    │   │   └── db.properties  (local only; ignored by Git)
+    │   └── webapp/
+    │       ├── index.jsp
+    │       ├── forgot-password.jsp
+    │       ├── reset-password.jsp
+    │       ├── css/
+    │       │   ├── style.css
+    │       │   ├── admin-modern.css
+    │       │   ├── doctor-modern.css
+    │       │   └── patient-modern.css
+    │       └── WEB-INF/
+    │           ├── web.xml
+    │           └── views/
+    │               ├── admin.jsp
+    │               ├── doctor.jsp
+    │               ├── patient.jsp
+    │               ├── login.jsp
+    │               ├── register.jsp
+    │               ├── error.jsp
+    │               ├── forgot-password.jsp
+    │               └── fragments/
+    └── test/
+        └── java/
+            └── com/healthcare/
 ```
 
-The repository contains additional model, service, servlet, utility, and JSP fragment files beyond the abbreviated tree shown above.
-
----
+Additional classes and JSP fragments reside inside the packages and directories listed above.
 
 ## Database and Data Access
 
-The SQL schema is stored in `sql/schema.sql`. The application connects to MySQL through JDBC, with connection settings read from the local `db.properties` configuration.
+Schema definitions live in `sql/schema.sql`, and JDBC connections are pooled with HikariCP using `src/main/resources/db.properties`.
 
-The persistence layer includes DAO classes for:
+Persistence DAOs cover:
 
-- Users and roles.
-- Appointments.
-- Consultations.
-- Health records.
-- Messages.
-- Doctor schedules.
-- System settings.
+- Users and roles (`UserDAO`)
+- Appointments (`AppointmentDAO`)
+- Consultations (`ConsultationDAO`)
+- Health records (`HealthRecordDAO`)
+- Messages (`MessageDAO`)
+- Doctor schedules (`ScheduleDAO`)
+- System settings (`SettingsDAO`)
 
-The schema and DAO implementations are the source of truth for exact table definitions, keys, relationships, and constraints.
+Refer to `sql/schema.sql` and the DAO classes for exact column names, keys, foreign keys, and constraints.
 
 ## Java Concepts and Design
 
-The current codebase demonstrates several Java application design concepts:
-
-- **Object-oriented design:** domain objects represent users, roles, appointments, consultations, records, messages, and schedules.
-- **Inheritance and role-specific models:** `User` is extended by `Admin`, `Doctor`, and `Patient`.
-- **Enums:** role and appointment status values are represented with enum types.
-- **Factory pattern:** `UserFactory` supports creation of role-specific user objects.
-- **DAO pattern:** database operations are separated from the service and web layers.
-- **Service layer:** business operations are organized in dedicated service classes.
-- **Exception handling:** application-specific exceptions include `DAOException` and `ValidationException`.
-- **Input validation:** validation helpers centralize checks used by the application.
+- **Object-oriented modeling:** Domain classes represent users, roles, appointments, consultations, health records, messages, and schedules.
+- **Role hierarchy:** `User` is extended by role classes including `Admin`, `Doctor`, and `Patient`.
+- **Enums:** Roles and appointment statuses use enum types.
+- **Factory pattern:** `UserFactory` constructs role-specific user instances.
+- **DAO pattern:** Separates SQL and JDBC code from servlets and services.
+- **Service layer:** Encapsulates domain operations and business checks.
+- **Custom exceptions:** `DAOException` and `ValidationException` handle persistence and validation failures cleanly.
+- **Password hashing and validation:** `PasswordUtil` handles PBKDF2 hashing/verification, and `ValidationUtil` centralizes input validation.
 
 ## Security
 
-The project includes authentication and role checks through `AuthFilter`, CSRF token validation through `CsrfFilter`, password-related utilities, and validation helpers.
+Built-in controls include:
 
-These controls do not by themselves establish that the application is production-ready. Before public deployment:
+- Authentication and role authorization via `AuthFilter`.
+- CSRF validation via `CsrfFilter`.
+- PBKDF2 password hashing via `PasswordUtil` and input validation via `ValidationUtil`.
 
-- Change the default administrator password.
-- Use a strong, private MySQL password.
-- Keep `db.properties` and other credentials out of Git.
-- Use HTTPS and review session-cookie settings.
-- Use a database account with only the permissions the application needs.
-- Review authorization and validation for all sensitive operations.
-- Do not use real patient information in public demos, screenshots, or test data.
+Before deploying publicly or sharing outside local development:
 
-If a credential has already been exposed, rotate it rather than relying only on `.gitignore`.
+- Change the default admin password (`Admin@123`).
+- Set a strong, unique MySQL password.
+- Keep `src/main/resources/db.properties` and secrets out of Git.
+- Serve traffic over HTTPS and review session cookie flags.
+- Restrict MySQL user privileges to what the application needs.
+- Review authorization and input checks on all sensitive endpoints.
+- Avoid real patient data in demos, screenshots, or test fixtures.
+
+Rotate exposed credentials immediately rather than relying solely on `.gitignore`.
 
 ## Testing and Verification
 
-The following are practical manual checks for the implemented workflows:
+### Automated Tests (`src/test/java`)
 
-| Area | Manual check |
-|---|---|
-| Authentication | Register a patient and sign in |
-| Role access | Verify patient, doctor, and admin accounts reach their intended sections |
-| Appointment booking | Book a slot that is available |
-| Scheduling | Change a doctor's weekly availability and check the booking flow |
-| Consultation | Record consultation advice/prescription and verify the patient can view it |
-| Health records | Create, update, view, and delete a patient record |
-| Messaging | Send a patient message, reply as the doctor, and check the patient view |
-| Admin users | Change user roles or activation status using admin controls |
-| Admin appointments | Review and manage appointments |
-| Analytics | Check that dashboard counts and charts render |
-| CSRF/auth filters | Check that protected requests and role-restricted pages enforce their checks |
+Test suites live under `src/test/java/com/healthcare/`. Running `mvn test` on **Java 17** with Mockito inline instrumentation can hit inline mock/class-initialization errors in `AppointmentServiceTest` unless Mockito/Surefire configuration is updated. Build the WAR package with:
 
-These are manual verification scenarios; this README does not claim that an automated test suite exists.
+```bash
+mvn clean package -DskipTests
+```
+
+### Manual Verification Checklist
+
+| Area | Check |
+| --- | --- |
+| Auth & Password Reset | Register a patient, log in, and test `/forgot-password` and `/reset-password` |
+| Role Dashboards | Confirm patient, doctor, and admin accounts reach their own views |
+| Slot Booking | Book an open slot and verify schedule/conflict enforcement |
+| Doctor Schedules | Update weekly availability and verify booking slots update |
+| Consultations | Add advice/prescriptions as a doctor and verify patient visibility |
+| Health Records | Create, read, update, and delete records; check doctor scoping |
+| Messaging | Send a message as a patient, reply as a doctor, and check patient view |
+| Admin Users | Create users, change roles, edit accounts, and toggle active status |
+| Admin Appointments | Create, update, and delete appointments in admin view |
+| Analytics & Styling | Confirm KPI cards, Chart.js charts, and responsive layouts render |
+| Security Filters | Verify protected routes block unauthorized access and enforce CSRF tokens |
 
 ## Current Limitations
 
-- A real payment gateway is not integrated; the current payment interface is only part of the appointment workflow.
-- The application requires local MySQL configuration and a compatible Tomcat deployment.
-- Default administrator credentials must be changed before any shared or public deployment.
-- The project has not been represented here as a production-certified healthcare system.
-- No automated test suite is claimed in this documentation.
+- No live payment gateway is integrated; the payment action is part of the appointment flow only.
+- Requires local MySQL 8 and Apache Tomcat 9 setup.
+- Default admin credentials must be changed before public or shared use.
+- Not a production-certified healthcare or medical records platform.
+- Mockito inline instrumentation tests in `src/test/java` require adjustment on Java 17 when running `mvn test` without `-DskipTests`.
 
 ## Possible Improvements
 
-These are potential future enhancements, not claims about the current implementation:
-
-- Integrate a real payment gateway and verify payment status before confirming paid appointments.
-- Add appointment email/SMS reminders.
-- Add automated unit and integration tests.
-- Add deployment configuration and environment-based secret management.
-- Add documented screenshots and a database ER diagram.
-- Improve audit logging, monitoring, accessibility, and production security review.
-- Add deployment instructions for a hosted environment.
-
----
+- Integrate a real payment gateway and confirm payment state before finalizing paid bookings.
+- Add email or SMS appointment reminders.
+- Fix Java 17 Mockito inline test compatibility and expand test coverage.
+- Support environment variables or externalized configuration for secrets.
+- Add screenshots and an ER diagram.
+- Add audit logging, monitoring, accessibility refinements, and a security audit.
+- Document hosted/cloud deployment steps for Tomcat 9 and MySQL 8.
 
 ## Repository
 
-Source code: https://github.com/KrishnaRajKRcodes/HealthConsultation
+Source code: [https://github.com/KrishnaRajKRcodes/HealthConsultation](https://github.com/KrishnaRajKRcodes/HealthConsultation)
 
 ## License
 
-No open-source license is currently specified in this README. Add a license file if you intend to define permissions for reuse and distribution.
+No license file is currently included in this repository. Add a `LICENSE` file if you want to specify reuse or distribution terms.

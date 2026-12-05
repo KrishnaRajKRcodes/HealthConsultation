@@ -1,0 +1,1527 @@
+.layout.patient-modern {
+  --bg-canvas: #eef2f5;
+  --bg-surface: #ffffff;
+  --bg-dark-card: #111827;
+  --bg-dark-border: #1f2937;
+  --text-strong: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #f8fafc;
+  --text-light-muted: #9ca3af;
+  --border-soft: #e2e8f0;
+  --accent: #0d9488;
+  --accent-dark: #0f766e;
+  --accent-soft: #ccfbf1;
+  background-color: var(--bg-canvas);
+  color: var(--text-strong);
+}
+
+/* Dark slate sidebar + bottom logout + retract/expand support */
+.layout.patient-modern .sidebar {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: var(--text-light);
+  border-right: 1px solid #1e293b;
+  transition: width 0.2s ease, min-width 0.2s ease, padding 0.2s ease;
+}
+
+.layout.patient-modern .sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.layout.patient-modern .sidebar-brand-row h2 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layout.patient-modern .sidebar-collapse-mini {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.layout.patient-modern .sidebar-collapse-mini:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.layout.patient-modern .sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.layout.patient-modern .sidebar a.active {
+  background: linear-gradient(90deg, #0d9488, #0f766e);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+}
+
+.layout.patient-modern .sidebar a.sidebar-logout-link {
+  margin-top: auto;
+  color: #fda4af;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding-top: 12px;
+}
+
+.layout.patient-modern .sidebar a.sidebar-logout-link:hover {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fecdd3;
+}
+
+.layout.patient-modern.is-sidebar-collapsed .sidebar {
+  width: 76px;
+  min-width: 76px;
+  padding-left: 12px;
+  padding-right: 12px;
+  align-items: center;
+}
+
+.layout.patient-modern.is-sidebar-collapsed .sidebar .sidebar-label {
+  display: none;
+}
+
+.layout.patient-modern.is-sidebar-collapsed .sidebar-brand-row {
+  justify-content: center;
+}
+
+.layout.patient-modern.is-sidebar-collapsed .sidebar a {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+  width: 46px;
+  height: 44px;
+}
+
+.layout.patient-modern main {
+  padding: 20px 32px 28px;
+  max-width: 1440px;
+  min-width: 0;
+}
+
+/* Top bar: Retract button left + Notification bell + Patient link right */
+.layout.patient-modern .patient-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.layout.patient-modern .topbar-toggle-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--text-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.layout.patient-modern .topbar-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.layout.patient-modern .patient-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/* Notification Bell & Popover */
+.layout.patient-modern .notif-wrapper {
+  position: relative;
+}
+
+.layout.patient-modern .notif-bell-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.layout.patient-modern .notif-bell-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.layout.patient-modern .notif-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout.patient-modern .notif-badge[hidden] {
+  display: none;
+}
+
+.layout.patient-modern .notif-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-width: 90vw;
+  z-index: 2000;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.layout.patient-modern .notif-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.85rem;
+}
+
+.layout.patient-modern .notif-mark-read-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.layout.patient-modern .notif-list {
+  max-height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout.patient-modern .notif-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 11px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layout.patient-modern .notif-item:last-child {
+  border-bottom: none;
+}
+
+.layout.patient-modern .notif-item.is-unread {
+  background: #f0fdfa;
+}
+
+.layout.patient-modern .notif-item:hover {
+  background: #f8fafc;
+}
+
+.layout.patient-modern .notif-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.layout.patient-modern .notif-item-top strong {
+  color: var(--text-strong);
+}
+
+.layout.patient-modern .notif-item-top span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.layout.patient-modern .notif-item-body {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Top-right patient profile link (clean avatar + name -> Profile page) */
+.layout.patient-modern a.patient-topbar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  text-decoration: none;
+  color: var(--text-strong);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.layout.patient-modern a.patient-topbar-pill:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
+}
+
+.layout.patient-modern .patient-avatar-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.layout.patient-modern .patient-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layout.patient-modern .patient-topbar-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.layout.patient-modern h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text-strong);
+}
+
+/* Patient appointment KPI strip */
+.layout.patient-modern .patient-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.layout.patient-modern .patient-stats .stat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.layout.patient-modern .patient-stats .stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.layout.patient-modern .patient-stats .stat b {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-dark);
+  margin-bottom: 4px;
+}
+
+.layout.patient-modern .patient-stats .stat.booked b {
+  color: #b45309;
+}
+
+.layout.patient-modern .patient-stats .stat.completed b {
+  color: var(--accent-dark);
+}
+
+.layout.patient-modern .patient-stats .stat.cancelled b {
+  color: #be123c;
+}
+
+/* Upcoming visit spotlight */
+.layout.patient-modern .upcoming-spotlight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #0f172a 0%, #111827 100%);
+  border: 1px solid #1e293b;
+  color: #f8fafc;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+.layout.patient-modern .spotlight-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.layout.patient-modern .spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}
+
+.layout.patient-modern .spotlight-left strong {
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+.layout.patient-modern .spotlight-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #99f6e4;
+}
+
+/* Quick date shortcuts */
+.layout.patient-modern .quick-date-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.layout.patient-modern .quick-date-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.layout.patient-modern .quick-date-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--text-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.layout.patient-modern .quick-date-btn:hover,
+.layout.patient-modern .quick-date-btn.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+/* Cards */
+.layout.patient-modern .card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.layout.patient-modern .card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layout.patient-modern .card-header-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.layout.patient-modern .card-header-split h3 {
+  margin-bottom: 4px;
+}
+
+.layout.patient-modern .card-subcopy {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.layout.patient-modern .studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+/* Quick slot pills */
+.layout.patient-modern .slot-pills-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.layout.patient-modern .slot-pill-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--text-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.layout.patient-modern .slot-pill-btn:hover,
+.layout.patient-modern .slot-pill-btn.is-selected {
+  background: linear-gradient(90deg, #0d9488, #0f766e);
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+/* Embedded Payment Gateway */
+.layout.patient-modern .booking-details-grid {
+  margin-bottom: 18px;
+}
+
+.layout.patient-modern .payment-portal-box {
+  margin-top: 8px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+
+.layout.patient-modern .payment-portal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.layout.patient-modern .payment-portal-head h4 {
+  margin: 0 0 3px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layout.patient-modern .payment-subcopy {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.layout.patient-modern .payment-secure-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.layout.patient-modern .payment-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .layout.patient-modern .payment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layout.patient-modern .payment-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.layout.patient-modern .payment-method-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.layout.patient-modern .pay-method-btn {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-strong);
+  font-size: 0.83rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.layout.patient-modern .pay-method-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.layout.patient-modern .pay-input-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.layout.patient-modern .pay-hint-text {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.layout.patient-modern .card-fields-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+}
+
+.layout.patient-modern .netbanking-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .layout.patient-modern .card-fields-row,
+  .layout.patient-modern .netbanking-fields-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layout.patient-modern .pay-error-msg {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #be123c;
+}
+
+.layout.patient-modern .payment-summary-col {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #1e293b;
+}
+
+.layout.patient-modern .pay-summary-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5eead4;
+  margin-bottom: 10px;
+}
+
+.layout.patient-modern .pay-summary-line,
+.layout.patient-modern .pay-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+
+.layout.patient-modern .pay-summary-line span {
+  color: #cbd5e1;
+}
+
+.layout.patient-modern .pay-summary-divider {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.22);
+  margin: 10px 0;
+}
+
+.layout.patient-modern .pay-summary-total {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.layout.patient-modern .pay-token-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.76rem;
+}
+
+.layout.patient-modern .pay-token-preview span {
+  color: #94a3b8;
+}
+
+.layout.patient-modern .pay-token-preview code {
+  color: #2dd4bf;
+  font-weight: 700;
+}
+
+.layout.patient-modern .booking-submit-row {
+  margin-top: 16px;
+}
+
+/* Segmented status pill bar */
+.layout.patient-modern .role-segmented-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  border: 1px solid var(--border-soft);
+  margin-bottom: 16px;
+}
+
+.layout.patient-modern .role-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.layout.patient-modern .role-seg-btn:hover {
+  background: #ffffff;
+  color: var(--text-strong);
+}
+
+.layout.patient-modern .role-seg-btn.is-active {
+  background: linear-gradient(90deg, #0d9488, #0f766e);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
+}
+
+.layout.patient-modern .role-seg-count {
+  font-style: normal;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+
+.layout.patient-modern .role-seg-btn.is-active .role-seg-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Forms */
+.layout.patient-modern form.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px 18px;
+  align-items: end;
+}
+
+.layout.patient-modern form.grid > label,
+.layout.patient-modern .profile-form > label,
+.layout.patient-modern .inline-edit-form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.layout.patient-modern .profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.layout.patient-modern .profile-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .layout.patient-modern .profile-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layout.patient-modern form.grid > button.btn {
+  justify-self: start;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layout.patient-modern input:not([type="checkbox"]):not([type="search"]),
+.layout.patient-modern select,
+.layout.patient-modern textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #ffffff;
+  color: var(--text-strong);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.layout.patient-modern input:not([type="checkbox"]):focus,
+.layout.patient-modern select:focus,
+.layout.patient-modern textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+/* Toolbars */
+.layout.patient-modern .section-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.layout.patient-modern .section-toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.layout.patient-modern .section-toolbar-left h3 {
+  margin-bottom: 0;
+}
+
+.layout.patient-modern .count-pill,
+.layout.patient-modern .completion-rate-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.layout.patient-modern .count-pill {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.layout.patient-modern .completion-rate-pill {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+.layout.patient-modern .section-toolbar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.layout.patient-modern .search-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.layout.patient-modern .search-box i {
+  position: absolute;
+  left: 11px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.layout.patient-modern .search-box input[type="search"] {
+  width: 225px;
+  max-width: 100%;
+  padding: 8px 12px 8px 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-strong);
+  font-size: 0.85rem;
+}
+
+.layout.patient-modern .search-box input[type="search"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.layout.patient-modern .section-toolbar-filters > select {
+  width: auto;
+  min-width: 138px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 12px;
+}
+
+.layout.patient-modern .reset-filter-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-strong);
+  font-size: 0.83rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.layout.patient-modern .reset-filter-btn:hover {
+  background: #f8fafc;
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+/* Category chips on Health Records */
+.layout.patient-modern .category-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.layout.patient-modern .category-chip-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.layout.patient-modern .category-chip-card:hover {
+  border-color: var(--accent);
+  background: #f0fdfa;
+}
+
+.layout.patient-modern .category-chip-card span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.layout.patient-modern .category-chip-card strong {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Tables & pills */
+.layout.patient-modern table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.layout.patient-modern thead th {
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+}
+
+.layout.patient-modern tbody td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.layout.patient-modern tbody tr:hover td {
+  background: #f8fafc;
+}
+
+.layout.patient-modern .doc-name i {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.layout.patient-modern .time-cell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.layout.patient-modern .record-type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.layout.patient-modern .empty-table-cell {
+  text-align: center;
+  padding: 24px 14px;
+}
+
+.layout.patient-modern .actions-cell {
+  white-space: nowrap;
+}
+
+.layout.patient-modern .actions-cell > details,
+.layout.patient-modern .actions-cell > form {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+}
+
+.layout.patient-modern .actions-cell > details + form {
+  margin-left: 8px;
+}
+
+.layout.patient-modern .actions-cell details summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.layout.patient-modern .actions-cell details summary::-webkit-details-marker {
+  display: none;
+}
+
+.layout.patient-modern .actions-cell details[open] > .inline-edit-form {
+  margin-top: 10px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  min-width: 280px;
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Medical Advice cards */
+.layout.patient-modern .advice-top-bar,
+.layout.patient-modern .profile-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.layout.patient-modern .advice-top-bar h1,
+.layout.patient-modern .profile-top-bar h1 {
+  margin-bottom: 4px;
+}
+
+.layout.patient-modern .advice-entry-card {
+  border-left: 4px solid var(--accent);
+}
+
+.layout.patient-modern .doc-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.03rem;
+}
+
+.layout.patient-modern .doc-avatar-pill {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.layout.patient-modern .advice-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layout.patient-modern .visit-date-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.layout.patient-modern .copy-advice-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.layout.patient-modern .copy-advice-btn:hover,
+.layout.patient-modern .copy-advice-btn.is-copied {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.layout.patient-modern .advice-block h4,
+.layout.patient-modern .rx-box h4 {
+  margin: 12px 0 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.layout.patient-modern .advice-block p,
+.layout.patient-modern .rx-box p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.layout.patient-modern .rx-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+}
+
+/* Profile studio + photo uploader */
+.layout.patient-modern .profile-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.9fr);
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .layout.patient-modern .profile-studio {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layout.patient-modern .profile-photo-upload-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+}
+
+.layout.patient-modern .profile-photo-preview-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border: 1px solid #99f6e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.layout.patient-modern .profile-photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layout.patient-modern .profile-photo-fallback {
+  font-size: 1.5rem;
+}
+
+.layout.patient-modern .profile-photo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layout.patient-modern .profile-photo-actions strong {
+  font-size: 0.92rem;
+}
+
+.layout.patient-modern .profile-photo-actions span {
+  font-size: 0.78rem;
+}
+
+.layout.patient-modern .photo-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.layout.patient-modern .card.profile-summary-card {
+  background: linear-gradient(160deg, #0f172a 0%, var(--bg-dark-card) 100%);
+  border-color: var(--bg-dark-border);
+  color: var(--text-light);
+}
+
+.layout.patient-modern .profile-summary-card .telemetry-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #2dd4bf;
+  margin-bottom: 10px;
+}
+
+.layout.patient-modern .care-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.layout.patient-modern .care-card-avatar,
+.layout.patient-modern .care-card-avatar-fallback {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.layout.patient-modern .care-card-avatar-fallback {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.layout.patient-modern .patient-avatar-badge [hidden],
+.layout.patient-modern .care-card-avatar[hidden],
+.layout.patient-modern .care-card-avatar-fallback[hidden],
+.layout.patient-modern .profile-photo-preview[hidden],
+.layout.patient-modern .profile-photo-fallback[hidden] {
+  display: none;
+}
+
+.layout.patient-modern .profile-summary-card h3 {
+  color: var(--text-light);
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+.layout.patient-modern .profile-email-line {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.layout.patient-modern .profile-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.layout.patient-modern .profile-meta-list > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.layout.patient-modern .profile-meta-list span {
+  color: var(--text-light-muted);
+}
+
+.layout.patient-modern .profile-meta-list strong {
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Messages shell */
+.layout.patient-modern .messages-header h1 {
+  margin-bottom: 4px;
+}
+
+/* Centered Modern Modals (Warning Confirm + Logout) */
+.layout.patient-modern .patient-logout-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.layout.patient-modern .patient-logout-backdrop[hidden] {
+  display: none;
+}
+
+.layout.patient-modern .patient-logout-backdrop.is-open {
+  opacity: 1;
+}
+
+.layout.patient-modern .patient-logout-card {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(170deg, #111827 0%, #0f172a 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 20px;
+  padding: 28px 26px 24px;
+  text-align: center;
+  color: var(--text-light);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.layout.patient-modern .patient-logout-backdrop.is-open .patient-logout-card {
+  transform: translateY(0) scale(1);
+}
+
+.layout.patient-modern .patient-logout-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+}
+
+.layout.patient-modern .patient-logout-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2dd4bf;
+  margin-bottom: 6px;
+}
+
+.layout.patient-modern .patient-logout-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.layout.patient-modern .patient-logout-copy {
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.layout.patient-modern .patient-logout-copy strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.layout.patient-modern .patient-logout-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.layout.patient-modern .patient-btn-cancel,
+.layout.patient-modern .patient-btn-confirm {
+  height: 42px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.layout.patient-modern .patient-btn-cancel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+
+.layout.patient-modern .patient-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.layout.patient-modern .patient-btn-confirm {
+  background: linear-gradient(90deg, #e11d48, #f43f5e);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #ffffff;
+}
